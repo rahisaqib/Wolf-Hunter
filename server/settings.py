@@ -9,6 +9,31 @@ from typing import List
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
+def _load_dotenv():
+    """Load KEY=VALUE pairs from the project .env (existing env vars win)."""
+    path = PROJECT_ROOT / ".env"
+    if not path.exists():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] in "\"'" and value[-1] == value[0]:
+            value = value[1:-1]
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_dotenv()
+
+
 def _env(name, default=None):
     value = os.environ.get(name)
     return value if value not in (None, "") else default

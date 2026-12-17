@@ -9,6 +9,10 @@ Interfaces: Python backend (**FastAPI + SQLite**), **Next.js web UI** (`web/`) a
 **terminal CLI** (`python -m cli`). No external services are required besides an
 optional LLM.
 
+> Fastest setup: run `start.bat` (Windows) or `./start.sh` (Linux/macOS). The launcher
+> creates `.venv`, installs dependencies, builds the UI, optionally configures the LLM,
+> starts both servers and opens the browser. The manual steps below are for advanced use.
+
 ### Main-agent feedback loop
 
 Each round the planner receives the exploration graph plus `worker_results`: for every
@@ -120,8 +124,11 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8787/api/tasks `
 
 ## Web UI (Next.js)
 
-The operator console lives in `web/` (Next.js 16 + React 19). It proxies `/api/*` to
-the backend (rewrite target: `WH_API_URL`, default `http://127.0.0.1:8787`).
+The operator console lives in `web/` (Next.js 16 + React 19). Its `/api/*` route
+handler forwards requests (including SSE) to the backend URL in `WH_API_URL`
+(default `http://127.0.0.1:8787`), read at runtime — so the launcher can point the
+UI at any backend port without rebuilding. `start.bat` / `./start.sh` / `python start.py`
+set this automatically.
 
 ```powershell
 # terminal 1 — backend
@@ -201,7 +208,7 @@ asks the questions interactively and `help` lists every command.
 | --- | --- | --- |
 | `WH_DB_PATH` | `server_data/wolfhunter.db` | SQLite database path |
 | `WH_HOST` / `WH_PORT` | `127.0.0.1` / `8787` | bind address / port |
-| `WH_API_URL` | `http://127.0.0.1:8787` | backend URL the Next.js dev/prod server rewrites `/api` to |
+| `WH_API_URL` | `http://127.0.0.1:8787` | backend URL the UI's `/api` route proxy forwards to (read at runtime) |
 | `WH_LLM_PROVIDER` | auto | `anthropic`, `openai`, `ollama` |
 | `WH_LLM_MODEL` | provider default | model id |
 | `WH_LLM_API_KEY` | — | API key (or `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`) |
