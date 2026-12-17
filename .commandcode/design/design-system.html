@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wolf Hunter design system</title>
+    <link rel="stylesheet" href="../../web/src/app/globals.css" />
+    <style>
+      .preview {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 36px 24px 72px;
+      }
+      .preview h1 {
+        margin-bottom: 4px;
+      }
+      .preview section {
+        margin-bottom: 36px;
+      }
+      .preview h2 {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 4px;
+      }
+      .swatch {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+      }
+      .swatch-chip {
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--border-strong);
+        flex: none;
+      }
+      .specimen {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .spacing-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .spacing-bar {
+        height: 8px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+      .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="preview">
+      <h1>Wolf Hunter design system</h1>
+      <p class="page-sub">Token preview rendered from web/src/app/globals.css.</p>
+
+      <section>
+        <h2>Color tokens</h2>
+        <div class="swatches">
+          <div class="swatch"><span class="swatch-chip" style="background: var(--bg)"></span><span><span class="mono">--bg</span><br /><span class="faint">#12110f</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--bg-raised)"></span><span><span class="mono">--bg-raised</span><br /><span class="faint">#191714</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--bg-panel)"></span><span><span class="mono">--bg-panel</span><br /><span class="faint">#1d1a16</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--bg-input)"></span><span><span class="mono">--bg-input</span><br /><span class="faint">#151310</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--bg-hover)"></span><span><span class="mono">--bg-hover</span><br /><span class="faint">#24201b</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--border)"></span><span><span class="mono">--border</span><br /><span class="faint">#2e2a24</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--border-strong)"></span><span><span class="mono">--border-strong</span><br /><span class="faint">#4a4337</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--text)"></span><span><span class="mono">--text</span><br /><span class="faint">#f2ede4</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--text-muted)"></span><span><span class="mono">--text-muted</span><br /><span class="faint">#d2c9b9</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--text-faint)"></span><span><span class="mono">--text-faint</span><br /><span class="faint">#bdb4a4</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--accent)"></span><span><span class="mono">--accent</span><br /><span class="faint">#e7a855</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--ok)"></span><span><span class="mono">--ok</span><br /><span class="faint">#8fbe93</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--info)"></span><span><span class="mono">--info</span><br /><span class="faint">#8fb0c4</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--warn)"></span><span><span class="mono">--warn</span><br /><span class="faint">#e0c879</span></span></div>
+          <div class="swatch"><span class="swatch-chip" style="background: var(--danger)"></span><span><span class="mono">--danger</span><br /><span class="faint">#f5ab99</span></span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Typography</h2>
+        <div class="specimen">
+          <div style="font-size: 24px; font-weight: 650; letter-spacing: -0.01em">Assess the app for injection flaws</div>
+          <div style="font-size: 16px; font-weight: 650">Intents</div>
+          <div style="font-size: 14px; font-weight: 600">Missing Content-Security-Policy</div>
+          <p class="page-sub">Body text at 14px with a 1.5 line height. Worker results return to the main agent after every intent.</p>
+          <div><span class="mono">GET http://127.0.0.1:8080/api/users</span> <span class="note-line">mono 12px for data</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Spacing scale</h2>
+        <div class="spacing-row"><span class="mono" style="width: 72px">--space-1</span><span class="spacing-bar" style="width: 4px"></span><span class="faint">4px</span></div>
+        <div class="spacing-row"><span class="mono" style="width: 72px">--space-2</span><span class="spacing-bar" style="width: 8px"></span><span class="faint">8px</span></div>
+        <div class="spacing-row"><span class="mono" style="width: 72px">--space-3</span><span class="spacing-bar" style="width: 12px"></span><span class="faint">12px</span></div>
+        <div class="spacing-row"><span class="mono" style="width: 72px">--space-4</span><span class="spacing-bar" style="width: 16px"></span><span class="faint">16px</span></div>
+        <div class="spacing-row"><span class="mono" style="width: 72px">--space-6</span><span class="spacing-bar" style="width: 24px"></span><span class="faint">24px</span></div>
+        <div class="spacing-row"><span class="mono" style="width: 72px">--space-9</span><span class="spacing-bar" style="width: 36px"></span><span class="faint">36px</span></div>
+      </section>
+
+      <section>
+        <h2>Buttons</h2>
+        <div class="button-row">
+          <button class="btn btn-primary" type="button">Start task</button>
+          <button class="btn btn-secondary" type="button">Pause</button>
+          <button class="btn btn-danger" type="button">Cancel task</button>
+          <button class="btn btn-quiet" type="button">Refresh</button>
+          <button class="btn btn-primary" type="button" disabled>Starting...</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Badges</h2>
+        <div class="button-row">
+          <span class="badge tone-ok">Done</span>
+          <span class="badge tone-info">Running</span>
+          <span class="badge tone-warn">Pending</span>
+          <span class="badge tone-danger">Failed</span>
+          <span class="badge tone-neutral">Archived</span>
+          <span class="badge tone-danger no-dot">critical</span>
+          <span class="badge tone-warn no-dot">medium</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Controls and surfaces</h2>
+        <div class="preview-grid">
+          <div class="panel">
+            <div class="panel-head"><h3>New task</h3></div>
+            <div class="panel-body">
+              <div class="field">
+                <label for="spec-target">Target URL or IP</label>
+                <input id="spec-target" type="text" value="http://127.0.0.1:8080" />
+                <span class="hint">Scope rules apply before any traffic is sent.</span>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="button">Start task</button>
+                <button class="btn btn-secondary" type="button">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Coverage</h3></div>
+            <div class="panel-body">
+              <div class="coverage">
+                <span class="num faint">2 intents tested</span>
+                <span class="coverage-bar" aria-hidden="true"><span style="width: 75%"></span></span>
+                <span class="num faint">1 finding</span>
+              </div>
+              <p class="note-line" style="margin-top: 12px">Values are data; tone carries state.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Feedback</h2>
+        <div class="alert-error" role="alert"><span>Cannot reach the platform server. Is `python -m server` running?</span></div>
+        <div class="empty" style="margin-top: 16px">
+          <h3>No findings recorded</h3>
+          <p>Workers record findings when a test proves an issue. Each finding carries its severity, endpoint, remediation and any captured evidence.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -22,6 +22,19 @@ wolf_hunter_reports/
 Result/
 reports.json
 
+# Platform server data (SQLite db, captured traffic)
+server_data/
+
+# Web UI (Next.js)
+node_modules/
+.next/
+out/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Test caches
+.pytest_cache/
+
 # Logs & temp files
 *.log
 *.tmp
